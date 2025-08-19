@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ADI-PORTFOLIO</title>
+  <meta name="description" content="A modern, responsive single-file website built with HTML, CSS and JavaScript. Includes hero, services, portfolio, testimonials and contact form." />
+
+
+<style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-w:1100px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#071028 80%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 20px;
+      display:flex;justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-w);}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{color:#fff}
+    .cta{background:linear-gradient(90deg,var(--accent),#5b21b6);padding:10px 14px;border-radius:10px;color:white;text-decoration:none;font-weight:700}
+
+    /* Mobile */
+    .mobile-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:10px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .eyebrow{color:var(--accent);font-weight:700;font-size:13px;margin-bottom:8px}
+    h2{font-size:28px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .actions{display:flex;gap:12px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:#eaf2ff;text-decoration:none;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#5b21b6);border:none}
+
+    /* Feature list */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .feature{background:var(--card);padding:14px;border-radius:12px}
+    .feature h4{margin:6px 0 0}
+    .feature p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Portfolio */
+    .section{margin-bottom:40px}
+    .section h3{margin:0 0 12px}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .tile{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+    .tile img{width:100%;height:100px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:var(--glass);padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:12px}
+    .quote{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:#e6eef8}
+    textarea{min-height:140px;resize:vertical}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Footer */
+    footer{margin-top:20px;color:var(--muted);font-size:13px;padding:18px;border-radius:12px}
+
+    /* Utilities */
+    .row{display:flex;gap:12px;align-items:center}
+    .center{display:grid;place-items:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+      .mobile-toggle{display:inline-block}
+    }
+    @media (max-width:560px){
+      .portfolio-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .hero-card{padding:18px}
+      .logo{width:40px;height:40px}
+      header{gap:8px}
+      body{padding:20px}
+    }
+
+    /* Micro interactions */
+    a,button{transition:all .18s ease}
+    .tile:hover{transform:translateY(-6px)}
+    .btn:active,button:active{transform:translateY(1px)}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(1,4,12,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal .panel{background:linear-gradient(180deg,#071026, #0b1322);padding:18px;border-radius:12px;max-width:900px;width:100%}
+    .show{display:flex}
+  </style>
+
+
+
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ADI</div>
+        <div>
+          <h1>Alli Damola Ibrahim— Front‑End Web Developer</h1>
+          <div class="muted">HTML • CSS • JavaScript</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Hire me</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false">Menu</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">Front‑End Developer</div>
+          <h2>Building beautiful, accessible, and performant web experiences.</h2>
+          <p class="lead">I design and implement responsive interfaces using semantic HTML, modern CSS, and JavaScript — focused on performance, accessibility and real business results. In addition, I am an experienced Social Media Manager with over 3 years of helping brands grow their online presence, boost engagement, and achieve measurable business goals. My expertise covers creating tailored content strategies, managing campaigns, and leveraging analytics to refine performance.</p>
+        <p>As a multi-skilled professional, I combine technical web development expertise with marketing insight to deliver creative, user-friendly, and impactful solutions.</p>
+        <a href="images/p26.png" class="btn-download" download>📄<i>DOWNLOAD MY SMM CV</i></a></p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Work with me</a>
+            <a class="btn" href="#portfolio">See projects</a>
+          </div>
+
+          <div class="grid-3" style="margin-top:18px">
+            <div class="feature">
+              <strong>Responsive</strong>
+              <p>Mobile-first, flexible layouts that work anywhere.</p>
+            </div>
+            <div class="feature">
+              <strong>Accessible</strong>
+              <p>Semantic markup and keyboard-friendly interactions.</p>
+            </div>
+            <div class="feature">
+              <strong>Performant</strong>
+              <p>Optimized assets, small JS, fast UX.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:12px">
+          <div class="hero-card">
+            <h4>Key skills</h4>
+            <div class="tags" style="margin-top:8px">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JAVASCRIPT</span>
+            </div>
+          </div>
+
+          <div class="hero-card center">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Availability</div>
+              <div style="font-size:20px;font-weight:800;margin-top:6px">Open to hire</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="services" class="section">
+        <h3>Services</h3>
+        <p class="muted">Design & build for web apps, landing pages, and component libraries.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+          <div class="feature">
+            <h4>Web Developer</h4>
+            <p>Create and polished website with Modern Html Css & JavaScript, Alongside a competent SMM .</p>
+          </div>
+          <div class="feature">
+            <h4>Performance Audits</h4>
+            <p>Analyse bottlenecks and fix render-blocking issues and bundle bloat.</p>
+          </div>
+          <div class="feature">
+            <h4>Accessibility</h4>
+            <p>Semantics, ARIA, keyboard navigation, and image/text alternatives.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="section">
+        <h3>Portfolio</h3>
+        <p class="muted">A few selected projects — click to view details.</p>
+        <div class="portfolio-grid" style="margin-top:12px">
+          <article class="tile" tabindex="0" data-title="E‑Commerce Redesign" data-desc="A fast, accessible product listing and checkout UI built with vanilla JS and optimized images." data-img="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=60">
+            <img alt="Ecommerce mock" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=60">
+            <strong>E‑Commerce Redesign</strong>
+            <div class="muted">Accessibility • Performance</div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn" data-action="open">View</button>
+              <a class="btn" href="#contact">Get similar</a>
+            </div>
+          </article>
+
+            <article class="tile" tabindex="0" data-title="Marketing Landing" data-desc="High-converting landing page with modular sections and A/B testable components." data-img="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=60">
+            <img alt="Landing" src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=60">
+            <strong>Marketing Landing</strong>
+            <div class="muted">HTML • CSS • A/B testing</div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn" data-action="open">View</button>
+              <a class="btn" href="#contact">Get similar</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section">
+        <h3>Testimonials</h3>
+        <div class="testimonials" style="margin-top:12px">
+          <blockquote class="quote">
+            <strong>"Clean code and fast delivery — highly recommended."</strong>
+            <div class="muted" style="margin-top:8px">— ADI Manager.</div>
+          </blockquote>
+          <blockquote class="quote">
+            <strong>"Transformed our site performance and accessibility."</strong>
+            <div class="muted" style="margin-top:8px">— Head of UX, E‑commerce</div>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h3>Contact</h3>
+        <p class="muted">Send a short brief or book a call — I reply within 48 hours.</p>
+        <div class="contact-grid" style="margin-top:12px">
+          <form id="contactForm" class="hero-card" novalidate>
+            <label class="muted">Name<input type="text" name="name" id="name" required placeholder="Your name"></label>
+            <label class="muted">Email<input type="email" name="email" id="email" required placeholder="Yourcompany.com"></label>
+            <label class="muted">Message<textarea name="message" id="message" required placeholder="Brief project description"></textarea></label>
+            <div class="row" style="justify-content:space-between">
+              <div class="muted">Prefer a call? Mention timezone and available slots.</div>
+              <div style="display:flex;gap:8px">
+                <button type="reset" class="btn">Reset</button>
+                <button type="submit" class="btn primary"><a href="mailto:allidamolaibrahim@gmail.com"></a>Send message</button>
+              </div>
+            </div>
+            <div id="formStatus" class="muted" role="status" aria-live="polite" style="margin-top:8px"></div>
+          </form>
+
+          <aside class="hero-card">
+            <h4>Contact details</h4>
+            <p class="muted" style="margin-top:6px">Email: <strong>allidamolaibrahim@gmail.com</strong></p>
+            <p class="muted">Location: Lagos, Nigeria (remote-friendly)</p>
+            <p class="muted" style="margin-top:10px">Or connect on:
+              <div style="margin-top:8px;display:flex;gap:8px">
+                
+              <p>
+
+               <a class="btn"href="https://wa.me/2349155086380" target="_blank">Chat with me on WhatsApp</a>
+              
+              </div>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="hero-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>&copy; <span id="year"></span> Alli Damola — Front‑End Developer</div>
+        <div class="muted">Made with ❤️ — accessible, responsive, and ready to adapt.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="panel">
+      <button id="closeModal" class="btn" style="float:right">Close</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Small JS: interactions, validation, modal, mobile nav
+    (function(){
+      const yearEl = document.getElementById('year');
+      yearEl.textContent = new Date().getFullYear();
+
+      // Mobile nav (toggle simple)
+      const mobileToggle = document.getElementById('mobileToggle');
+      let navOpen = false;
+      mobileToggle.addEventListener('click', ()=>{
+        navOpen = !navOpen;
+        mobileToggle.setAttribute('aria-expanded', String(navOpen));
+        // basic mobile menu: create overlay list when opened
+        if(navOpen){
+          const menu = document.createElement('div');
+          menu.id = 'mobileMenu';
+          menu.style.position='fixed';menu.style.top='72px';menu.style.right='20px';menu.style.background='rgba(5,8,20,0.9)';menu.style.padding='12px';menu.style.borderRadius='10px';
+          menu.style.boxShadow='0 8px 30px rgba(2,6,23,0.6)';
+          menu.innerHTML = '<a href="#services" style="display:block;padding:8px;color:var(--muted)">Services</a>'+
+                           '<a href="#portfolio" style="display:block;padding:8px;color:var(--muted)">Portfolio</a>'+
+                           '<a href="#testimonials" style="display:block;padding:8px;color:var(--muted)">Testimonials</a>'+
+                           '<a href="#contact" style="display:block;padding:8px;color:var(--muted)">Contact</a>';
+          document.body.appendChild(menu);
+        } else {
+          const existing = document.getElementById('mobileMenu');
+          if(existing) existing.remove();
+        }
+      });
+
+      // Portfolio modal
+      const modal = document.getElementById('modal');
+      const modalContent = document.getElementById('modalContent');
+      const closeModal = document.getElementById('closeModal');
+      function openModal(title,desc,img){
+        modalContent.innerHTML = '<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">'+
+          '<img style="width:260px;height:160px;object-fit:cover;border-radius:8px" src="'+img+'">'+
+          '<div><h3 style="margin:0 0 6px">'+title+'</h3><p style="color:var(--muted)">'+desc+'</p></div></div>';
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden','false');
+        closeModal.focus();
+      }
+      function closeModalFn(){
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden','true');
+      }
+      closeModal.addEventListener('click', closeModalFn);
+      modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModalFn(); });
+
+      document.querySelectorAll('.tile button[data-action="open"]').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const tile = e.target.closest('.tile');
+          openModal(tile.dataset.title, tile.dataset.desc, tile.dataset.img);
+        });
+      });
+
+      // Keyboard accessibility: Enter on tile opens
+      document.querySelectorAll('.tile').forEach(tile=>{
+        tile.addEventListener('keydown', (e)=>{
+          if(e.key==='Enter' || e.key===' ') {
+            openModal(tile.dataset.title, tile.dataset.desc, tile.dataset.img);
+            e.preventDefault();
+          }
+        });
+      });
+
+      // Contact form validation (client-side) with simulated submit
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        status.textContent = '';
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const msg = form.message.value.trim();
+        if(!name || !email || !msg){
+          status.textContent = 'Please complete all fields.';
+          return;
+        }
+        // basic email check
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+          status.textContent = 'Please provide a valid email address.';
+          return;
+        }
+        // simulate sending
+        const submitBtn = form.querySelector('button[type=submit]');
+        submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+        setTimeout(()=>{
+          submitBtn.disabled = false; submitBtn.textContent = 'Send message';
+          status.textContent = 'Message sent — thanks! I will reply within 48 hours.';
+          form.reset();
+        }, 900);
+      });
+
+      // Trap focus inside modal when open
+      document.addEventListener('focus', function(e){
+        if(modal.classList.contains('show') && !modal.contains(e.target)){
+          e.stopPropagation();
+          modal.querySelector('button')?.focus();
+        }
+      }, true);
+
+      // Small: support deep linking smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', (ev)=>{
+          const href = a.getAttribute('href');
+          if(href.length>1){
+            ev.preventDefault();
+            const el = document.querySelector(href);
+            if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+          }
+          // close mobile menu if open
+          const mm = document.getElementById('mobileMenu'); if(mm) mm.remove(); mobileToggle.setAttribute('aria-expanded','false');
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
